@@ -4,6 +4,243 @@
 
 ---
 
+## 2026-12-04｜运营商买下推理效率层，主权AI工厂扩张：Token Factory进入产能＋渠道一体化
+
+> **观察区间：** 2026年11月28日—12月4日  
+> **口径说明：** “已确认事实”指公司公告、官方产品文档、监管文件或财报；“可信报道”指有明确消息源但尚未由相关公司完整确认的信息；“公司口径”保留企业自报用户、性能、规模与Benchmark，不直接等同于审计Revenue、第三方复现结果或可持续Gross Margin；“分析判断”是本周报对未来3—12个月的推演。
+
+### 一、核心结论
+
+1. **中国AI Infra出现比普通战略合作更深的结构变化：运营商Capacity与异构推理软件开始通过合资公司绑定。** 天翼云与无问芯穹设立翼芯智能，目标是把天翼云国产资源池、Token运营和政企入口，与无问芯穹的芯片适配、推理引擎和性能调优结合。竞争单位由“GPU卡时”上移为“国产芯片＋主流模型＋推理引擎＋行业GTM＋运维SLA”的完整Token Factory。
+
+2. **海外Neocloud正在从跨区域GPU供给转向本地／Sovereign AI Factory与企业渠道。** NVIDIA宣布Crusoe、Nebius等在以色列分阶段部署合计超过20万张Blackwell与Rubin GPU；Nebius同时通过CDW、WWT、TD SYNNEX等伙伴扩大企业采购入口。地域合规、本地数据、渠道覆盖和交付服务正成为与GPU规模同等重要的竞争变量。
+
+3. **模型正在快速商品化，Token Hub的差异化转向“最快上架＋统一订阅＋Agent工作流”。** GLM-5.4在本周几乎同步进入火山引擎Agent Plan、腾讯云TokenHub与Crusoe Serverless Inference；阿里Token Plan增加决策模型。单一模型的独占窗口继续缩短，利润将更多留在路由、缓存、身份、工具、沙箱、任务SLA和企业续费。
+
+4. **Coding Agent竞争从补全与聊天进入多Agent编排、MCP和企业订阅。** 华为CodeArts本周增强Agent Team拓扑编排、MCP协同研发和套餐管理；Codex与Claude Code继续高频迭代CLI与运行时，但本周没有改变全球产品排序的重大模型发布。国内大厂的优势不在复制一个CLI，而在把Coding入口接入已有Cloud、身份、DevOps和行业交付。
+
+5. **SenseCore面对的新对手不是单独的无问芯穹，而是“天翼云资源＋无问芯穹效率＋运营商政企渠道”的组合。** 应把核心指标从GPU利用率升级为每MW、每GPU、每合同周期的有效Token与Gross Profit，并用Dedicated Inference、国产迁移、验收型SLA和Primary Production Cloud守住中型Multi-vendor客户。清程极智仍归入AI Infra基础软件／异构算力效率层；本周没有新增可验证Cloud Revenue、可调度算力规模或长期Capacity合同。
+
+### 二、关键动态及影响
+
+#### 1. 天翼云×无问芯穹：从资源采购与技术合作进入实体化Token Factory
+
+**已确认事实。** 无问芯穹11月30日披露，天翼云与无问芯穹合资设立的北京翼芯智能科技有限公司于11月26日揭牌。翼芯智能定位为推理技术服务商，计划把无问芯穹的异构适配和推理优化能力应用到天翼云资源池中的国产芯片，并适配DeepSeek、GLM、Kimi、千问等主流模型；目标客户包括政务信创、金融Private Deployment和智算中心Token服务。[无问芯穹官方公告，2026-11-30](https://www.infinigence-ai.com/news-updates/263.html)
+
+天翼云的官方产品文档显示，其星辰TokenHub已设置面向央国企高安全场景的“可信Token专区”，提供模型授权、调用监控以及OpenAI／Anthropic兼容接口。[天翼云可信Token专区，更新于2026-11-24](https://www.ctyun.cn/document/11061839/11099422)
+
+**可信报道。** 工商信息报道显示翼芯智能注册资本1.5亿元，天翼云与无问芯穹分别持股80.5%与19.5%。该股权口径来自公开工商信息转述，尚未在双方公告中完整披露，本文仅用于判断控制权，不将注册资本等同于实际投资额或未来Revenue。
+
+**分析判断。** 这件事的意义不是新增一家软件公司，而是形成了更完整的商业闭环：
+
+| 层级 | 天翼云贡献 | 无问芯穹贡献 | 合资公司可形成的产品 |
+|---|---|---|---|
+| Capacity | 国产芯片资源池、网络、机房、Cloud运营 | 异构调度和芯片适配 | 可交付的国产Inference Capacity |
+| Token生产 | TokenHub、计量、客户流量 | 推理引擎、P／D架构、性能优化 | 按Token、吞吐或Reserved Capacity销售 |
+| 企业入口 | 央国企、政务、金融渠道 | 模型公司、AI-native客户与技术生态 | 可信专区、Private Deployment与行业方案 |
+| 运维与迭代 | Cloud SLA、合规、账户与账单 | 模型适配、版本升级、故障调优 | 标准化推理优化服务 |
+
+过去软件栈企业通常通过项目费、授权费或技术服务费变现，Cloud Provider掌握资源和终端客户。合资模式使软件效率层开始分享Token产能与长期运营收入，也让运营商更快补齐“有国产卡、但有效Token不足”的缺口。
+
+#### 2. NVIDIA以色列AI Factory：本地算力成为新一代Sovereign Cloud
+
+**已确认事实。** NVIDIA 11月30日宣布，Crusoe、Nebius、Highrise AI和SDS AI将在以色列分阶段部署合计超过20万张Blackwell与Rubin GPU，计划持续至2030年，用于本地大规模训练与Production Inference。Nebius披露其在以色列拥有超过200MW签约Capacity并部署数万张GPU；Crusoe也将分阶段部署数万张Rubin GPU。[NVIDIA官方公告，2026-11-30](https://nvidianews.nvidia.com/news/nvidia-and-partners-power-israels-ai-infrastructure-buildout)
+
+**公司口径。** “超过20万张GPU”和“200MW签约Capacity”是规划与签约口径，并非已经上线、验收或产生Revenue的运行规模；上线节奏、电力交付、客户合同和利用率仍需逐期验证。
+
+**分析判断。** 上周BIS远程算力规则提高了跨境Cloud路由的合规成本，本周的以色列项目展示了另一条路径：把先进GPU、网络和推理软件直接放到客户所在的主权域。未来Neocloud的区域扩张不再只是寻找低价电力，而是同时满足：
+
+- 本地数据与行业合规；
+- 当地主权／公共部门客户；
+- 可融资的电力和机房；
+- GPU供应与平台验收；
+- 本地销售、集成和支持。
+
+这会抬高进入门槛，也削弱单纯“在海外租卡、向全球转售”的轻资产套利模式。
+
+#### 3. Nebius：从开发者自助Cloud进入企业渠道分销
+
+**已确认事实。** Nebius 12月1日宣布扩大全球伙伴生态，企业可以通过CDW、World Wide Technology、TD SYNNEX、Ethos和区域伙伴采购Nebius AI Cloud，并结合既有工具完成部署。[Nebius官方公告，2026-12-1](https://nebius.com/newsroom/nebius-expands-enterprise-access-to-its-ai-cloud-through-global-partner-ecosystem)
+
+**分析判断。** Neocloud要从少数模型公司和超大合同扩展到Enterprise，必须补上Hyperscaler长期积累的渠道、账期、采购框架、认证与解决方案能力。伙伴体系可以降低获客成本，但也会带来渠道折扣、服务边界和最终客户可见性问题。
+
+对CoreWeave、Lambda、Nebius、Crusoe的比较应增加“GTM可扩展性”这一轴：
+
+- CoreWeave仍以超大客户合同、项目融资和大规模交付领先；
+- Nebius同时推进AI Factory、Token Factory和企业渠道；
+- Crusoe从能源与数据中心一体化继续向Serverless Inference和模型上架延伸；
+- Lambda仍需重点观察长约Capacity能否按设施、融资和验收节点兑现。
+
+本周没有足够证据改变四者总体排序，但Nebius与Crusoe明显在缩短“裸GPU Cloud”与完整AI生产平台之间的距离。
+
+#### 4. GLM-5.4同时进入火山、腾讯与Crusoe：模型独占窗口进一步缩短
+
+**已确认事实。**
+
+- 火山引擎Agent Plan企业版于12月2日上线GLM-5.4，面向长程Agent和多文件开发任务；[火山方舟Agent Plan模型记录，2026-12-2](https://console.volcengine.com/ark/region%3Acn-beijing/docs/agent-plan-enterprise-model-release)
+- 腾讯云TokenHub同周支持GLM-5.4，并提供统一API调用；[腾讯云TokenHub模型文档，更新于2026-12-3](https://cloud.tencent.com/document/product/1823/130079)
+- Crusoe于12月2日在Serverless Inference上线GLM-5.4，通过OpenAI兼容API提供服务；[Crusoe官方公告，2026-12-2](https://www.crusoe.ai/resources/blog/glm-5-4-crusoe-cloud-announcement)
+- 阿里云Token Plan于12月2日增加decision-model，个人版与团队版均可调用。[阿里云Token Plan更新，2026-12-2](https://www.alibabacloud.com/help/zh/model-studio/token-plan-product-updates)
+
+**分析判断。** 模型发布后数日内即跨多个Cloud和Token Hub分发，说明模型API本身正在成为流动性很高的商品。对模型公司而言，好处是分发迅速；代价是终端客户、用量数据和定价权更容易被平台掌握。对Token Hub而言，“模型数量多”不再构成壁垒，真正的区分是：
+
+1. 上线和优化速度；
+2. 单位有效Token成本；
+3. 缓存、批处理和路由能力；
+4. Agent工具、沙箱和长任务可靠性；
+5. 企业权限、审计与Private Deployment；
+6. 是否拥有稳定的上游Capacity与下游Anchor Demand。
+
+#### 5. 字节与华为：企业AI入口开始覆盖工作、Coding、模型和Cloud
+
+**已确认事实。** 飞书本周更新的AI产品说明将“豆包工作”、TRAE、豆包工作AI同事、火山智能体框架和多维表格AI纳入同一企业AI产品图谱。豆包工作支持工作台、插件与技能、自动任务、远程控制、模型选择和企业治理；TRAE负责从需求拆解到代码产物交付。[飞书AI产品说明，更新于2026-12-2](https://www.feishu.cn/hc/zh-CN/articles/257240089464-%E5%BF%AB%E9%80%9F%E4%BA%86%E8%A7%A3%E9%A3%9E%E4%B9%A6-ai)
+
+华为CodeArts 12月3日更新Agent Team多Agent拓扑编排、MCP协同研发、套餐管理、Vibe Coding多模态能力及老DevCloud套餐迁移。[CodeArts最新动态，2026-12-3](https://support.huaweicloud.com/wtsnew-codeartsagent/index.html)
+
+**分析判断。** Codex与Claude Code依然代表全球Coding Agent在模型能力、终端／IDE工作流和自主执行上的前沿，但本周更新主要是CLI、运行时与体验迭代，没有出现改变竞争位置的新模型事件。国内大厂则更强调：
+
+- 把Coding嵌入协作、DevOps和企业身份；
+- 用MCP连接Cloud与内部工具；
+- 用Token Plan／席位管理预算；
+- 用伙伴和Private Deployment覆盖行业客户。
+
+未来比较不应只看SWE Benchmark，而应看每付费席位产生的任务量、Cloud消耗、续费率和任务完成Gross Margin。
+
+### 三、竞争格局变化
+
+#### 1. 中国AI Infra新增“运营商＋效率软件＋Token Hub”一体化阵营
+
+| 阵营 | 代表 | 核心优势 | 主要短板 |
+|---|---|---|---|
+| Hyperscaler Portfolio | 阿里云、火山引擎、腾讯云、百度智能云、华为云 | 模型、Agent入口、Cloud、账号和GTM闭环 | CAPEX庞大，内部负载与外部客户的资源调度复杂 |
+| 运营商Token Factory | 天翼云×无问芯穹／翼芯智能 | 国产Capacity、政企渠道、合规、推理优化 | 产品标准化、模型更新速度与真实Token毛利待验证 |
+| 独立Production Cloud | SenseCore、并行科技等 | 大客户交付、Dedicated Capacity、中立性 | 缺乏高频软件入口，融资和利用率依赖Anchor客户 |
+| Token Hub／Inference Cloud | 硅基流动、趋境、PPIO等 | 模型聚合、开发者流量、按Token销售 | 上游Capacity与模型议价权受限 |
+| AI Infra软件效率层 | 清程极智、无问芯穹部分业务、基流科技等 | 异构适配、调度、推理／训练效率 | 单独难以控制终端客户和长期Capacity收入 |
+
+翼芯智能使无问芯穹从最后一层向“运营商Token Factory”延伸，但应区分母公司软件能力、合资公司未来Cloud收入与天翼云既有Revenue，不能把三者重复计算。
+
+#### 2. 大厂Portfolio：模型供应更开放，入口和结算更封闭
+
+火山Agent Plan、腾讯TokenHub和阿里Token Plan都在接入更多第三方模型；模型层看似更加开放。但企业的账号、Credits、用量统计、工具、知识库、Cloud资源和续费仍沉淀在平台内部。
+
+这形成新的锁定方式：
+
+> 不强迫客户只用一个模型，而是让所有模型都经过同一个企业入口、Agent Harness和结算系统。
+
+百度智能云本周没有足以改变排序的新产品发布；其千帆、Comate、AgentOS与Token Exchange仍应重点观察能否形成与搜索、企业Cloud和模型交易的统一闭环。
+
+#### 3. 清程极智固定观察：产品叙事增强，但商业分类不变
+
+**已确认事实。** 清程极智官网继续将赤兔定位为生产级大模型推理引擎，宣称兼容昇腾、沐曦、海光、摩尔线程和NVIDIA等硬件，并支持DeepSeek、GLM、Qwen、Kimi及0.6B至1T模型；八卦炉／Bagualu覆盖编译、算子、并行、量化、调度和集群编排。[清程极智赤兔产品页](https://www.qc-ai.cn/products/chitu)；[清程极智公司与产品介绍](https://www.qc-ai.cn/about)
+
+**公司口径与待验证项。** FP8／FP4节省、万卡优化经验、多家Cloud和服务器合作等均需客户案例、测试条件、收入或订单进一步验证。本周没有新增公开证据证明：
+
+- 清程极智拥有可独立销售的Cloud Capacity；
+- 有明确可调度GPU规模；
+- 签署长期Take-or-pay容量合同；
+- Cloud Revenue或标准化软件Revenue已达到可比较规模。
+
+因此清程极智继续归入“AI Infra基础软件／异构算力效率层”，与无问芯穹的软件栈和基流科技的集群工程能力比较，不进入Neocloud或GPU Cloud排名。
+
+### 四、对GPUaaS与Inference／Token的影响
+
+#### 1. GPUaaS：裸卡时价格仍会下行，能转成Token的Capacity获得溢价
+
+翼芯智能和海外AI Factory共同指向同一变化：客户不再只采购GPU型号与数量，而是采购某个模型在特定地域、合规边界和SLO下的稳定产能。未来价格分化将体现为：
+
+- 裸GPU、短约、无优化Capacity继续被比价；
+- 带模型适配、吞吐保证和运维的Dedicated Inference获得溢价；
+- 主权／合规区域的本地Capacity获得地域溢价；
+- 国产GPU若缺少成熟Serving栈，名义低价仍会被低利用率和迁移成本抵消。
+
+#### 2. Inference／Token：利润池向“有效Token运营权”集中
+
+运营商拥有Capacity、客户和账单，软件公司拥有推理效率，Token Hub拥有流量与模型路由。三者一体化后，可同时优化：
+
+- GPU利用率与Batching；
+- 模型组合和流量波峰；
+- Cache命中与P／D分离；
+- 客户分层、Credits和最低消费；
+- 国产芯片与模型版本迭代。
+
+这比单一客户私有化项目更容易形成可复用利润池，但也更容易引发价格战。决定Gross Margin的不是Token售价，而是折旧、电力、软件效率、渠道分成和峰谷利用率之后的单位有效Token成本。
+
+#### 3. 模型公司：分发更快，但平台依赖更强
+
+GLM-5.4的多平台同步上架证明，模型公司可以迅速获得全球API分发；但若Token Hub控制客户、缓存、工具和账单，模型公司可能只获得批发模型收入。未来头部模型公司会同时经营：
+
+- 自有入口和订阅；
+- 多Cloud分发；
+- Private Deployment；
+- 与特定Capacity方的联合优化；
+- 对Token Hub保留最低价格、数据和品牌条款。
+
+### 五、对SenseCore的具体传导
+
+#### 1. 将翼芯智能视为政企国产Inference的直接竞争组合
+
+它不是普通软件供应商，而是可能同时拥有天翼云资源、运营商客户、可信Token专区与无问芯穹推理优化能力。SenseCore在政务信创、金融Private Deployment和地方智算中心Token运营中，应提前准备对标方案，而不是只比较GPU型号。
+
+#### 2. 建立可销售的“国产Token Factory”产品包
+
+建议以模型与SLO为SKU，而不是以芯片为SKU：
+
+| 产品包 | 合同指标 | 商业模式 |
+|---|---|---|
+| Dedicated Inference Pool | 模型版本、吞吐、TTFT、TPOT、P99、可用性 | Reserved Capacity＋最低消费 |
+| 国产迁移服务 | 精度、迁移周期、有效Token／GPU、回退方案 | 项目费＋上线后运营费 |
+| Private Token Factory | 客户自有或共同出资硬件、专属网络与治理 | 建设费＋长期Managed Service |
+| Token Hub Wholesale | 批发Token、峰值弹性、多模型路由 | Take-or-pay＋阶梯价格 |
+
+#### 3. 与软件效率层合作，但保留客户、数据与定价权
+
+SenseCore可以采购或联合优化赤兔、无问芯穹推理栈及其他软件，但合同需保留：
+
+- 终端客户可见性；
+- 性能与成本数据；
+- 推理引擎替换权；
+- 模型版本升级权；
+- 续约与价格主导权；
+- 共同开发成果和客户案例的使用边界。
+
+否则软件伙伴可能通过运营商或Token Hub获得客户入口，将SenseCore降格为底层Capacity供应商。
+
+#### 4. 中型Multi-vendor客户仍是核心战场，目标是Primary Production Pool
+
+对年GPU／Inference预算1,000万至1亿元的客户，接受Multi-vendor现实，但争取50%以上核心生产负载、Reserved Inference和灾备主导权。并行科技可承接弹性资源，无问芯穹或翼芯智能承接国产推理优化，SenseCore必须用大集群稳定性、部署深度和跨芯片Serving守住Primary Vendor位置。
+
+#### 5. 新增CAPEX必须绑定有效Token与客户验收
+
+不因国产推理需求上升就提前大规模扩卡。新增资源至少绑定：
+
+- 已确定模型与工作负载；
+- 客户预付款或Take-or-pay；
+- 上线和性能验收；
+- 软件适配责任方；
+- 价格下行保护；
+- 旧代GPU／国产芯片的替代负载。
+
+### 六、未来观察指标及风险
+
+1. **翼芯智能商业化：** 首批芯片、模型、客户、上线时间、可售Token产能、合同形式和Revenue归属。
+2. **天翼云Token运营：** 可信Token专区的付费客户、调用量、模型组合、单位Token成本和政企续约。
+3. **无问芯穹边界变化：** 软件授权、合资公司分成、Cloud Revenue与自营Capacity是否分别披露；避免重复计算。
+4. **海外Sovereign AI Factory：** 以色列20万GPU规划的送电、设备交付、客户签约和实际运行规模。
+5. **Nebius渠道质量：** 渠道Revenue、客户获取成本、折扣、应收账款与伙伴带来的新Enterprise工作负载。
+6. **模型商品化：** GLM-5.4等新模型在不同Token Hub的价格、Latency、缓存、可用性和真实付费留存。
+7. **Coding Agent变现：** Codex、Claude Code、TRAE、CodeArts、阿里和腾讯编程产品的付费席位、任务完成率、Token消耗与Cloud转化。
+8. **清程极智商业证据：** 赤兔／八卦炉可复现Benchmark、标准软件合同、标杆生产客户、收入／订单、Cloud合作边界与长期Capacity合同。
+9. **SenseCore风险：** 运营商依靠低资本成本和政企渠道压价；软件伙伴上移控制Token运营；国产芯片供给增加快于可迁移负载，导致利用率和Gross Margin承压。
+
+### 结语
+
+本周最重要的变化，是“国产推理效率”第一次以合资公司的形式与运营商Capacity、Token Hub和政企渠道深度绑定；海外则以Sovereign AI Factory和企业伙伴网络完成类似整合。两条路径共同说明，未来AI Infra的核心资产不是孤立GPU，也不是孤立推理引擎，而是能持续把电力、芯片、模型、软件和客户流量转化为可验收Token的生产系统。
+
+SenseCore不能只以资源规模回应，也不适合复制大厂入口。最有价值的位置仍是中立的Primary Production Cloud，但产品必须从GPU卡时升级为有效Token、跨芯片迁移、Dedicated Inference和Managed Private AI Cloud；只有这样，才能在运营商、Hyperscaler、Token Hub和软件效率层相互整合时保住客户与利润池。
+
+---
+
 ## 2026-11-27｜跨境GPU套利收窄，Agent入口并入Cloud：AI Infra进入合规Capacity竞争
 
 > **观察区间：** 2026年11月21日—11月27日  
