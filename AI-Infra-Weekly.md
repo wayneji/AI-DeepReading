@@ -4,6 +4,285 @@
 
 ---
 
+## 2026-12-11｜CoreWeave为Backlog锁定95亿美元，Token结算进入分钟级：AI Infra转向资金＋控制平面竞争
+
+> **观察区间：** 2026年12月5日—12月11日  
+> **口径说明：** “已确认事实”指公司公告、官方产品文档、监管文件或财报；“可信报道”指有明确消息源但尚未由相关公司完整确认的信息；“公司口径”保留企业自报规模、性能与Benchmark，不直接等同于审计Revenue、第三方复现结果或可持续Gross Margin；“分析判断”是本周报对未来3—12个月的推演。
+
+### 一、核心结论
+
+1. **Neocloud竞争从“谁有最大Backlog”进入“谁能把Backlog融资、部署并验收”。** CoreWeave本周披露超过95亿美元新增母公司及资产层资本，包括30亿美元股权、43亿美元延迟提款贷款、约6.5亿美元ATM融资及超过15亿美元新增客户预付款，并称这些安排将满足现有Backlog至2027年的剩余母公司资本需求。客户合同只有被股权、贷款、预付款和项目交付共同承接，才会成为可兑现的Capacity。
+
+2. **海外AI Cloud正在快速补齐Hyperscaler的Production Control Plane。** Nebius与Cloudflare将AI Cloud连接全球Edge、安全和低时延交付；Crusoe同时上线Managed Post-training、MLflow和低延迟Inference档位。Neocloud不再满足于裸GPU，而是在训练、评估、推理、安全、网络和可观测性之间建立完整生产闭环。
+
+3. **Token Hub的竞争从模型数量和刊例价进入分钟级结算、额度隔离与使用政策。** 腾讯TokenHub把生文模型按量计费由小时聚合升级为一分钟聚合，调用约5分钟扣费、约20分钟出账；阿里明确Token Plan、Coding Plan和按量API使用不同Key、Base URL与配额，并限制交互订阅用于生产自动化。平台开始像Cloud FinOps系统一样管理Token，而不只是API目录。
+
+4. **Coding Agent的商业单位正在分裂为“席位／调用／Token／Harness”四种计费层。** Codex与Claude Code继续高频迭代，但国内Cloud正在把同一模型接入TRAE、CodeArts、Claude Code、Codex、OpenCode等多个Harness，并通过独立订阅Key、团队席位、Credits和Production API划分成本责任。未来不能再用单一每百万Token价格比较Coding产品。
+
+5. **SenseCore应把融资能力、实时计量和Production Control Plane纳入核心产品，而不是只证明GPU规模。** 对中型Multi-vendor客户和Token Hub，应以预付款／Take-or-pay支持新增Capacity，以分钟级成本、有效Token和SLA管理推理池，并把安全、路由、模型版本和结算做成客户可见的控制面。清程极智本周没有新增可验证Cloud Revenue、可调度算力规模或长期Capacity合同，继续归入AI Infra基础软件／异构算力效率层。
+
+### 二、关键动态及影响
+
+#### 1. CoreWeave：95亿美元资金组合把合同Backlog转成可交付Capacity
+
+**已确认事实。** CoreWeave 12月7日披露一组总额超过95亿美元的母公司及资产层资本交易：
+
+- 30亿美元股权发行，包括普通股与预融资认股权证；
+- 2026年第四季度通过ATM计划已获得约6.5亿美元；
+- 预计从一名新客户获得超过15亿美元新增预付款；
+- 另行完成43亿美元Delayed Draw Term Loan融资安排；
+- 公司称这些资金预计可满足现有Backlog至2027年的剩余母公司资本需求。
+
+公司同时表示，结合Q3业绩时披露的客户预付款与保证金，Q3电话会后三个月预计收取的客户预付款与保证金合计超过105亿美元。[CoreWeave融资公告，2026-12-7](https://investors.coreweave.com/news/news-details/2026/CoreWeave-Advances-Financing-Strategy-to-Fund-Existing-Backlog-Through-2027/)
+
+CoreWeave 12月10日还宣布计划在佛罗里达州Indiantown建设192.5MW AI数据中心园区；该项目处于规划阶段，不能视为已经上线Capacity。[CoreWeave佛州项目公告，2026-12-10](https://investors.coreweave.com/news/news-details/2026/CoreWeave-Joins-Fontainebleau-Digital-and-Warfield-18-on-Planned-Development-in-Indiantown-Florida/default.aspx)
+
+**分析判断。** 这组交易验证了AI Infra的项目融资链条：
+
+| 环节 | 资产／合同 | 主要风险承担者 |
+|---|---|---|
+| 客户需求 | 长期合同、预付款、保证金 | 客户承担部分需求与取消风险 |
+| 母公司资本 | 普通股、ATM、认股权证 | 股东承担稀释与早期建设风险 |
+| 项目／资产融资 | DDTL、GPU／数据中心抵押融资 | 债权人承担交付与抵押物回收风险 |
+| 建设与上线 | 电力、机房、GPU、网络、软件 | Neocloud承担延迟、超支与验收风险 |
+| Revenue兑现 | Capacity交付、运行、客户验收 | 客户与供应商共同承担SLA和利用率风险 |
+
+因此，Backlog质量不能只看名义金额，还要看预付款比例、取消条款、客户集中度、设施送电、融资成本和验收节奏。CoreWeave的优势是能同时调动客户资本、股权和资产融资；代价是股权稀释、利息负担以及高强度交付要求。
+
+#### 2. Nebius×Cloudflare：AI Cloud与Edge、安全和流量入口合并
+
+**已确认事实。** Nebius与Cloudflare 12月8日宣布合作，把Nebius AI Cloud与Cloudflare全球Edge网络和安全平台结合，为企业AI应用提供低时延交付、扩缩容和访问保护。[Nebius与Cloudflare公告，2026-12-8](https://nebius.com/newsroom/cloudflare-and-nebius-partner-to-simplify-and-secure-ai-production-for-enterprises)
+
+**分析判断。** 这项合作补上了Neocloud相对Hyperscaler的三个短板：
+
+- 全球用户到模型端点的网络与低时延入口；
+- API、Agent和模型端点的安全防护；
+- Enterprise现有网络与安全采购渠道。
+
+对Inference而言，GPU只决定后端计算的一部分；用户实际体验还受Edge路由、TLS、缓存、连接复用、流量清洗和跨区域故障切换影响。Nebius如果能把这些能力与Token Factory统一计量，就能从“GPU供应商”向“AI应用生产平台”上移。
+
+但双方尚未披露客户、Revenue、定价和最低承诺，不能将合作公告直接折算为Backlog或Gross Margin改善。
+
+#### 3. Crusoe：补齐Post-training、模型生命周期与低延迟Inference
+
+**已确认事实。** Crusoe 12月8日发布三项Managed AI能力：
+
+- Managed Post-training：用户可在本地编写强化学习或Fine-tuning循环，由Crusoe托管GPU执行，目前为Private Preview；
+- Managed MLflow：提供实验追踪、LLM Trace和模型评估，Public Preview期间免费；
+- Serverless Inference Fast Tier：按请求选择低延迟档位，面向交互式推理和多轮Agent。
+
+来源：[Crusoe Cloud更新日志，2026-12-8](https://docs.crusoe.ai/resources/changelog/index.html)
+
+**分析判断。** Crusoe正在把原本分散给GPU Cloud、训练平台、MLOps和Inference Cloud的收入层合并。其潜在闭环是：
+
+> 基础设施Capacity → Post-training → 实验与评估 → Serverless Inference → Fast Tier溢价。
+
+如果客户的模型、评估数据和生产端点都留在同一平台，迁移成本和Revenue质量会高于单纯GPU租赁。但Private／Public Preview不等于成熟商业化；需要继续验证付费转换、模型兼容、任务成功率和Fast Tier毛利。
+
+#### 4. 腾讯TokenHub：分钟级结算使Token进入实时FinOps
+
+**已确认事实。** 腾讯云宣布自12月10日起逐步把TokenHub生文模型后付费资源的结算从自然小时聚合改为一分钟聚合，预计调用结束约5分钟完成扣费、约20分钟完成出账，并计划12月31日前完全生效；模型单价与计费规则不变。[腾讯云TokenHub结算调整，2026-12-10](https://cloud.tencent.com/announce/detail/2608)
+
+**分析判断。** 这次更新没有降低模型价格，却比一次促销更接近企业生产需求：
+
+- Agent团队可以更快发现异常调用与Token泄漏；
+- 财务与工程团队可以把成本对应到分钟级任务、模型或流量峰值；
+- Token Hub可以更精确地做额度、预算、预警和停服；
+- 推理平台更容易用实时成本数据调度不同模型和Capacity。
+
+当Agent从单轮问答变成长任务、自动触发和多Agent协作后，小时级账单可能在发现异常时已经产生大量费用。分钟级结算把Token Hub从模型API市场推向实时计量与FinOps控制层。
+
+#### 5. 阿里Token Plan：交互订阅与Production API正式分离
+
+**已确认事实。** 阿里云更新的Token Plan文档明确：
+
+- Token Plan、Coding Plan和按量付费分别使用不同API Key与Base URL；
+- Team Edition按席位订阅，提供成员用量分析与SSO等能力；
+- Token Plan仅用于Coding和Agent工具的交互调用，不允许用于自动化脚本、应用后端或非交互批量任务；
+- 本周Team Edition增加Kimi K3.1 Pro，个人版与团队版增加视频模型happywan；此前已支持GLM-5.4和decision-model。
+
+来源：[阿里云Token Plan FAQ，更新于2026-12-9](https://www.alibabacloud.com/help/en/model-studio/token-plan-faq)；[Token Plan产品动态，2026-12-8](https://help.aliyun.com/zh/model-studio/token-plan-product-updates)
+
+**分析判断。** 这表明Cloud正在主动划分三种收入：
+
+| 产品 | 计量单位 | 典型负载 | 平台风险 |
+|---|---|---|---|
+| Coding／Token订阅 | 席位、调用或Credits | 人机交互、开发者Agent | 高峰公平使用、滥用和转售 |
+| 按量API | 输入／输出Token、任务 | 应用后端、自动化与生产Inference | 流量波动、SLA与单位成本 |
+| Reserved Capacity | GPU、吞吐、SLO或最低消费 | 稳定大客户和Token Hub | 利用率、交付和客户集中 |
+
+订阅套餐看似更便宜，但不能简单用订阅价推算生产Token价格；生产自动化被引导回按量API或Reserved Capacity，平台借此保护Gross Margin与服务稳定性。
+
+#### 6. 字节、华为及全球Coding Agent：本周是产品化推进，不是排序重置
+
+**已确认事实。** 飞书当前AI产品图谱已把豆包工作、TRAE、CodeM、Managed Agents、多维表格AI、企业治理和协作产品纳入同一入口；火山引擎12月活动商品同时覆盖Coding Plan、Agent Plan、豆包模型、TRAE企业版与AI统一节省计划。[飞书AI产品说明](https://www.feishu.cn/hc/zh-CN/articles/257240089464-%E5%BF%AB%E9%80%9F%E4%BA%86%E8%A7%A3%E9%A3%9E%E4%B9%A6-ai)；[火山引擎AI普惠季规则](https://docs.volcengine.com/docs/acitvity-rule/mega-sale?lang=zh)
+
+华为CodeArts近期更新跨仓知识、Skill按需加载、项目空间和团队套餐；OpenAI Codex于12月9日发布0.175.0，Claude Code继续进行CLI、插件与Gateway迭代。[CodeArts更新日志](https://codearts.huaweicloud.com/changelog.html)；[Codex Releases](https://github.com/openai/codex/releases)；[Claude Code Releases](https://github.com/anthropics/claude-code/releases)
+
+**分析判断。** 本周没有足以重置Codex、Claude Code与国内产品排序的新旗舰模型或大型客户数据。真正持续发生的变化是：
+
+- Harness与模型解耦，同一工具可切换多个模型和Token Plan；
+- Cloud通过Key、Base URL、席位和使用政策重新掌握结算；
+- 企业知识、MCP、技能和项目空间成为迁移壁垒；
+- Coding Agent越来越像Cloud消耗入口，而非独立IDE功能。
+
+### 三、竞争格局变化
+
+#### 1. Neocloud排序新增“资本闭环”和“Production Control Plane”两条轴
+
+| 玩家 | 本周变化 | 竞争含义 |
+|---|---|---|
+| CoreWeave | 超过95亿美元资金组合，佛州192.5MW规划 | 继续领先合同融资与大规模交付，但财务杠杆和稀释风险上升 |
+| Nebius | 与Cloudflare连接Edge和安全 | 加速进入Enterprise Production，需验证商业转化 |
+| Crusoe | Post-training、MLflow、Fast Inference | 从AI Factory向模型全生命周期平台延伸 |
+| Lambda | 本周无改变排序的新披露 | 继续观察长期Capacity融资、设施交付和客户验收 |
+
+这四家公司不再只比GPU型号与卡时价格。未来领先者必须同时具备：客户Backlog、融资、站点交付、模型生命周期、Inference、网络安全和企业GTM。
+
+#### 2. 中国大厂：模型更开放，结算和企业身份更封闭
+
+阿里Token Plan、腾讯TokenHub、火山Agent Plan都在快速接入外部模型，降低客户对单一模型的依赖；但API Key、Credits、席位、账单、企业知识和工具连接沉淀在平台内部。
+
+因此大厂新的锁定方式不是“只能用我的模型”，而是：
+
+> 任何模型都可以用，但必须经过我的身份、Harness、控制面和结算系统。
+
+百度智能云本周没有改变排序的新产品或财务披露；继续观察千帆、Comate、Token Exchange与百度搜索／企业Cloud能否形成同样的使用与结算闭环。
+
+#### 3. 运营商Token Factory继续推进，SenseCore竞争边界上移
+
+天翼云与无问芯穹的翼芯智能仍是国内国产Inference最值得跟踪的新组合。本周无问芯穹进一步强调Token生产、自我进化式Agentic Infra与中国电信生态合作，但公开信息仍以战略和技术口径为主，首批商业客户、收入、可售Token产能与Gross Margin尚未披露。
+
+对SenseCore而言，竞争不再只是与无问芯穹比较软件，也不只是与天翼云比较GPU资源，而是与两者联合后的Capacity、推理效率、TokenHub、政企渠道和资本成本比较。
+
+#### 4. 清程极智固定观察：没有改变分类的硬证据
+
+本周未发现清程极智在赤兔（Chitu）、八卦炉／Bagualu、融资、标杆客户、标准化收入、可调度GPU规模或长期Capacity合同方面出现足以改变竞争位置的新增公开材料。
+
+因此：
+
+- 继续归入“AI Infra基础软件／异构算力效率层”；
+- 与无问芯穹比较推理引擎、国产芯片适配、集群效率和商业化；
+- 与基流科技比较集群工程、交付与运营能力；
+- 不将产品兼容范围、Benchmark或合作伙伴数量直接换算为Cloud Revenue或GPU Cloud排名。
+
+### 四、对GPUaaS与Inference／Token的影响
+
+#### 1. GPUaaS：资本成本成为卡时底价的重要组成
+
+CoreWeave的资金组合说明，同一张GPU的经济成本不仅取决于采购价和电力，还包括：
+
+- 股权稀释与目标回报；
+- 贷款利率和抵押条件；
+- 客户预付款折扣；
+- 建设延期与验收风险；
+- 新旧GPU代际折价；
+- 未被Take-or-pay覆盖的空置Capacity。
+
+融资更强的Neocloud可以提前建设并获得规模优势，但高资本成本会限制长期低价。GPUaaS公开价格下行不代表资产回报压力消失，反而可能把弱合同、弱融资的供应商率先挤出市场。
+
+#### 2. Inference／Token：实时计量与服务分层扩大第二利润池
+
+Inference正在从统一API价分裂为：
+
+- Standard／Fast服务档位；
+- 按量Token与订阅Credits；
+- 交互工具与Production API；
+- Serverless与Reserved Capacity；
+- 公共端点与Private／Sovereign部署。
+
+平台可以针对Latency、稳定性、容量保障和治理收取不同价格。Token刊例价可能继续下降，但实时结算、Fast Tier、私有部署和最低消费能形成新的Gross Profit层。
+
+#### 3. Token Hub：从API聚合器升级为FinOps与策略控制面
+
+真正有壁垒的Token Hub应同时做到：
+
+1. 多模型与多Cloud路由；
+2. 分钟级用量、预算、异常检测和账单；
+3. Cache、Batching和P／D调度；
+4. 交互订阅、生产API与Reserved Capacity的策略隔离；
+5. 企业身份、权限、审计和数据边界；
+6. 按任务、部门、Agent与客户分摊成本。
+
+只提供统一API和价格比较的平台会被Hyperscaler、Agent入口或模型公司自营平台压缩。
+
+### 五、对SenseCore的具体传导
+
+#### 1. 把融资方案纳入销售，而不是签单后再找资金
+
+对新增Dedicated Cluster或大型Inference池，合同阶段就设计：
+
+- 预付款与保证金；
+- Take-or-pay和最低消费；
+- Capacity上线与验收里程碑；
+- 客户延迟或取消的补偿；
+- 设备残值和替代负载；
+- 银行、融资租赁或客户共同出资结构。
+
+目标是让每一笔CAPEX都有对应的可融资合同，而不是依靠集团资产负债表承担全部需求风险。
+
+#### 2. 建立分钟级Token Cost Ledger
+
+SenseCore应按客户、模型、芯片、集群、服务档位和时间段记录：
+
+- 输入／输出有效Token；
+- Prefill／Decode GPU时间；
+- Cache命中、Batch Size与排队；
+- TTFT、TPOT、P95／P99；
+- 故障、重试和无效Token；
+- 电力、折旧、软件与运维成本。
+
+这样才能从“GPU利用率高”升级为“每分钟、每任务、每客户Gross Profit可见”，并支持异常止损与动态路由。
+
+#### 3. 将Production Control Plane产品化
+
+面对Nebius＋Cloudflare和Crusoe全生命周期平台，SenseCore需要把已有工程能力包装为标准产品：
+
+- 模型注册、评估与灰度发布；
+- 多芯片路由和回退；
+- Dedicated／Serverless Inference；
+- Private Endpoint、权限与审计；
+- 实时账单、预算和SLA；
+- 版本升级、容量预测与灾备。
+
+客户购买的不应只是集群运维项目，而是可持续升级的生产平台。
+
+#### 4. 中型Multi-vendor客户仍是核心，但应争取结算与控制面
+
+在年GPU／Inference预算1,000万至1亿元的客户中，即使SenseCore只占50%资源，如果掌握核心模型部署、实时计量、灾备和SLA，也能成为Primary Production Cloud。反之，即使提供较多GPU但客户的路由、TokenHub和账单由其他平台控制，SenseCore仍可能被降格为可替换的Capacity供应商。
+
+#### 5. 与清程极智、无问芯穹等合作时保留经济数据与客户权
+
+软件效率合作必须明确：
+
+- Benchmark与生产SLO共同验收；
+- Token成本改善如何分成；
+- 性能、故障和用量数据归属；
+- 推理引擎替换权与版本升级责任；
+- 终端客户、续约和定价权；
+- 是否允许软件方通过其他Cloud复制同一优化。
+
+### 六、未来观察指标及风险
+
+1. **CoreWeave融资兑现：** 30亿美元股权、43亿美元贷款、客户预付款的实际到账、融资成本、稀释和2027交付进度。
+2. **Backlog质量：** 客户预付款占比、取消权、集中度、验收节点及从Backlog转Revenue的速度。
+3. **Nebius＋Cloudflare商业化：** 共同客户、集成深度、Edge／安全附加收入、延迟改善和渠道分成。
+4. **Crusoe平台转化：** Managed Post-training和MLflow从Preview到付费的时间、Fast Tier价格与单位毛利。
+5. **腾讯TokenHub FinOps：** 分钟级结算是否降低异常损失、提升企业留存，并进一步支持部门／Agent成本分摊。
+6. **阿里订阅边界：** Token Plan团队席位、生产API转化、模型组合与订阅续费；避免用交互订阅价格推算生产Inference成本。
+7. **字节FORCE大会：** 12月中旬是否披露豆包新模型、TRAE／飞书统一计费、Agent Plan客户和火山引擎Token用量的新数据。
+8. **国产Token Factory：** 翼芯智能的首批芯片、模型、客户、可售产能和收入；无问芯穹公司口径与合资公司收入需分开。
+9. **清程极智：** 赤兔／八卦炉的生产客户、可复现有效Token指标、标准软件收入、融资与长期Capacity合同。
+10. **SenseCore风险：** 新增CAPEX缺少预付款；结算和Control Plane被Token Hub掌握；国产芯片名义Capacity增长快于可迁移生产负载。
+
+### 结语
+
+本周AI Infra没有出现一次简单的GPU价格拐点，而是出现了更重要的能力迁移：CoreWeave证明合同需要资本结构才能变成Capacity；Nebius和Crusoe证明Neocloud必须拥有安全、网络、Post-training、评估和Inference控制面；腾讯与阿里证明Token需要像Cloud资源一样被实时计量、分层和限制用途。
+
+未来3—12个月，竞争单位将从GPU小时和百万Token，继续上移到“可融资合同＋可交付Capacity＋Production Control Plane＋实时结算”。SenseCore最值得争取的不是最大公开资源池，而是中立的Primary Production Cloud：既能把客户合同变成可融资产能，也能把每一张GPU变成可观测、可验收、可持续盈利的有效Token。
+
+---
+
 ## 2026-12-04｜运营商买下推理效率层，主权AI工厂扩张：Token Factory进入产能＋渠道一体化
 
 > **观察区间：** 2026年11月28日—12月4日  
