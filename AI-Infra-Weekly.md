@@ -4,6 +4,72 @@
 
 ---
 
+## 2026-12-25｜火山按企业预算卖 Agent，Claude 升级模型、Codex 升级执行：Inference 开始按任务核算
+
+> **观察区间：** 2026 年 12 月 19—25 日。上周动作用作比较基线，不计作本周新增。“已确认”指官方发布或公开文档确认的产品、条款与公告；厂商自测另标“公司口径”；尚无公开验证的商业结果标为“待验证”。竞争分层为本刊分析，非 Gartner 排名。
+
+### 一、核心结论
+
+1. **火山引擎把上周的入口整合推进到了采购和结算。** 方舟 Agent Plan 企业版 12 月 23 日新增豆包 Seed 2.2 Turbo、Coze 2.2 Turbo 与 Kimi K3.2 Flash，模型和部分工具服务共用 AFP 积分预算，可启用超额后付费。此前豆包工作、TRAE、飞书统一账号和订阅解决的是「谁能用」；方舟企业套餐真正要验证的是「用什么、怎么付、超额后能否持续跑任务」。两套额度不能据此认定已经互通。
+2. **阿里百炼、腾讯 TokenHub、百度千帆不是在做同一种套餐。** 阿里让单账号或席位管理多个 Key，但仍限定 Token Plan 的交互使用范围；腾讯以不同套餐和保障型资源区分开发与生产；百度搭子与 Comate 已有企业席位衔接，千帆另有生产 API。接入同一工具不等于交付相同的 SLA。
+3. **Claude Code 和 Codex 本周的变化分别发生在模型与执行层。** Anthropic 推出 Opus、Sonnet 5.6，维持各自前代的每 Token 价格；Codex CLI 更新推理强度控制、审批配置和长时 MCP 任务追踪。买方更值得比较的是「通过验证的任务成本」，而非模型榜单或单独的输出 Token 单价。
+4. **海外 Neocloud 的竞争逐步分成供给交付和生产服务。** CoreWeave 加强部分机房的安全建设，Lambda 补强数据中心工程与验收执行，Nebius 推进推理效率，Crusoe 按计划迁移托管模型版本。本周这些信号不等于新增装机或长约。SenseCore 可优先把可验收的国产推理能力卖给多入口客户，而不是补贴长尾 API 或提前押注新增 GPU。
+
+### 二、关键动态及影响
+
+**字节跳动｜从统一订阅到可持续调用。** [12 月 16 日 FORCE 官方综述](https://docs.volcengine.com/docs/force/02-efficiency-growth-agent-foundation?lang=zh)已确认豆包工作、TRAE、飞书打通账号与订阅，并推出火山 Managed Agents；这是上周基线。**本周已确认：**[方舟企业套餐说明，12 月 23 日](https://console.volcengine.com/ark/region%3Acn-beijing/docs/agent-plan-enterprise-plan-overview)列出四档团队套餐、滚动或周期额度、用量明细与可选超额计费；[12 月 24 日模型上线记录](https://console.volcengine.com/ark/region%3Acn-beijing/docs/agent-plan-enterprise-model-release)确认三款模型于 23 日纳入。语言模型可支持办公、代码或高频流程的不同负载；套餐还覆盖部分图像、视频、向量和工具能力，并兼容 Claude Code 等外部客户端。飞书内 AI 额度与方舟 AFP 分见两套规则；对企业 GTM 的实质证据是跨场景共同销售、更多可结算的下游消耗，而不是统一所有 API 账单或承诺底层专属 GPU。
+
+**阿里｜把客户端扩展与生产权利分开。** [百炼更新日志](https://help.aliyun.com/zh/model-studio/token-plan-product-updates)确认 12 月 23 日个人账号、团队单席位最多可建 5 个 API Key；上周已纳入兼顾推理、视觉理解和文本生成的 Qwen4-35B-A3B。本周新增的是凭据管理，而非模型或生产并发。[12 月 24 日 FAQ](https://help.aliyun.com/zh/model-studio/token-plan-faq)明确团队版有 SSO 和用量分析，Token Plan 可供 Qwen Code、Qoder、Claude Code 等交互使用，不能替代服务端非交互及批量调用。组合上，Qwen/Qoder、钉钉和阿里云企业渠道、百炼 MaaS、[PAI 灵骏 GPU 资源及 EAS](https://help.aliyun.com/zh/pai/overview-of-ai-computing-resources)对应不同客户需求。本周没看到钉钉与这些产品共用企业推理采购合同的硬证据。**影响：**多 Key 可降低跨客户端配置与轮换摩擦，不代表每个 Key 有独立配额或可用于生产。
+
+**腾讯｜用价格、流量保障与部署权利分层。** [TokenHub 产品页](https://cloud.tencent.com/product/tokenhub)把混元及第三方模型、按量、保障型资源、专属部署并列；[Coding Plan](https://cloud.tencent.com.cn/document/product/1823/130092)兼容 CodeBuddy Code、Claude Code 等，同时将企业级开发需求导向模型服务。混元 Hy4/Hy4 flash 分别面向更复杂与高频负载，底层有 [HCC](https://cloud.tencent.com/product/hcc)；[价格页](https://cloud.tencent.com/document/product/1823/130055)显示 Hy4 的半价为截至 12 月 31 日的限时安排，部分 DeepSeek 模型适用不同的峰谷规则。**待验证：**折扣到期后的实际成交价、订阅转生产 API 的比率，以及企业微信、腾讯会议与 TokenHub 是否出现可核验的统一预算与共同签单；不把潜在入口当作已实现需求。
+
+**百度｜办公到研发有席位桥梁，千帆还有独立生产面。** 官方[百度搭子—Comate 指南](https://aca.bce.baidu.com/doc/Dumate/s/Zmxk31edz)显示，指定企业席位能登录 Comate AI IDE 并从办公入口打开代码工作区；[Comate 企业版](https://comate.baidu.com/zh/enterprise?track=pinzhuan2026news)提供组织知识库和成员级控制。与[千帆](https://intl.cloud.baidu.com/zh/product/qianfan)的文心及第三方 MaaS、[BCC GPU 实例](https://intl.cloud.baidu.com/zh/doc/BCC/s/amx4mzok1)对照，百度已有协作入口、代码入口和异构推理的产品组合。千帆 12 月 24 日更新的[API 文档](https://cloud.baidu.com/doc/qianfan-api/s/nmwbl4vtt?tab=guide)将旧助手对话接口标作将下线，目录保留 Responses、Messages、前缀缓存与批量推理；未核实具体切换比例。席位互通不代表千帆的 Token 额度或 GPU 合约已经合并。
+
+**全球 Coding Agent｜基座模型升级与 Harness 升级是两种竞争。** **已确认：**[Anthropic 12 月 21 日公告](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6)发布 Opus/Sonnet 5.6，保持各自前代的单位 Token 定价，并向 Claude Code 等产品分发。公司测试显示 Opus 在 Agentic Coding 和视觉空间任务进步；Sonnet 在部分编码测试进步，并非每个指标都改善。厂商测试使用不同推理强度，不据此给跨平台绝对排名。[Codex CLI 0.180.0，12 月 23 日](https://github.com/openai/codex/releases/tag/rust-v0.180.0)则补充可控推理强度、审批设置和长时 MCP 任务进度；同日[模型发布说明](https://help.openai.com/en/articles/9624314-model-release-notes)还确认部分 ChatGPT Work/Codex 用户旧 Sol/Terra 型号退出，OpenAI API 不受该次变更影响。**影响：**Claude 把新一代模型能力装进已有入口，Codex 加强长任务的执行控制。TRAE、Qoder、CodeBuddy、Comate 可借企业身份与工作流竞争；具体应对照同一仓库、权限和测试预算下的合并率、人工返工和耗时，而非用客户端版本号代替模型能力。
+
+**海外 Neocloud｜四种生产能力，不是四条新增产能。**
+
+| 玩家 | 本周已确认事实 | 影响与边界 |
+|---|---|---|
+| CoreWeave | [12 月 22 日](https://investors.coreweave.com/news/news-details/2026/CoreWeave-Expands-Data-Center-Security-With-Wireless-Intrusion-Detection/default.aspx)宣布与 Bastille 在部分数据中心部署无线入侵检测。 | 增强敏感训练和推理场景的机房安全能力；没有披露覆盖全部站点或新增 GPU。本周不重复计算上周融资。 |
+| Lambda | [12 月 23 日](https://lambda.com/blog/ozzy-morales-joins-lambda)宣布引入数据中心工程负责人，覆盖电力、建设与投运验收。 | 供电与交付能力仍是 GPU Cloud 的硬约束；人事是执行信号，不是投产或订单。 |
+| Nebius | [12 月 23 日 Token Factory 工程文章](https://nebius.com/blog)解释低精度量化的软硬件协同；12 月 21 日还提出用每次验证修复的推理成本衡量 Coding Agent。 | 效率与质量可成为托管优势；工程文章不能据此推出全模型的价格或利润。上周的实时 GPU 定价是渐进推出，并非本周已全面替换固定价。 |
+| Crusoe | 据[官方变更日志](https://docs.crusoe.ai/updates/2026/)，GLM-5.3 计划于 12 月 24 日退出 Serverless Inference，流量自动改路由至 GLM-5.4，过渡 90 天。 | 变更显示托管平台掌握版本迁移与分发；生产用户仍需对时延、输出和价格回归验证。未独立核验实际切换量。 |
+
+本期不把未能验证的融资、订单或芯片装机传闻作为基线。值得补入观察的模型方是月之暗面与智谱：第三方型号分别成为方舟套餐的新选择和 Crusoe 的迁移目标，但上架与默认迁移都不是付费份额或收入披露。
+
+### 三、竞争格局变化
+
+- **入口型全栈 Cloud：**字节更擅长把飞书组织上下文、豆包办公、TRAE 和方舟带进同一销售流程；阿里同时覆盖开放开发者生态、百炼和 PAI 项目；腾讯以混元、多模型 TokenHub 和 HCC 提供用量到专属资源的选择；百度以搭子／Comate 和千帆切入研发与行业生产。要判断哪家真正闭环，优先看默认路由、预算归集、生产条款和续约，而不是罗列 SKU。
+- **国产全栈和独立生产池：**[华为云](https://www.huawei.com/en/news/2026/9/hc-agentic-infra-industry-ai)仍以 Agentic Infra、ModelArts 和 AgentArts 为参照，供给侧有昇腾生态；公告所述境外 AgentArts 商用时间是 12 月 30 日，截至本期仍是计划。SenseCore、并行科技和无问芯穹在中型 Multi-vendor 客户上可针对不同交付需求竞争，但不以缺少同口径数据的装机、Token 或收入做总排名。
+- **软件及异构效率层：**清程极智继续归入 **AI Infra基础软件／异构算力效率层**。 [赤兔开源项目](https://github.com/thu-pacman/chitu)和[八卦炉产品](https://www.qc-ai.cn/products/bagualu)分别对应跨芯片 Serving 与集群训推优化；无问芯穹还经营面向用户的[异构 Cloud 与模型服务](https://docs.infini-ai.com/)，基流科技按集群工程与运营产品观察。三者可在模型移植、调度和集群验收上比较，不能拿适配清单或合作发布折算成 Cloud 份额。本期未找到改变清程极智分类的可验证收入、在营可售算力规模或长期容量合同。
+
+### 四、对 GPUaaS 与 Inference／Token 的影响（未来 3—12 个月）
+
+**GPUaaS。** 未来一季，企业入口聚合后的稳定基荷有利于预留集群；Agent 并发、促销和批处理产生的突发需求则更适合弹性或可中断池。到 6—12 个月，Cloud 除了卡型和小时价，还要按供电交付日、可预留并发、网络/存储和验收条款竞争。若上层平台把低波动负载留在自有 GPU 池、把尖峰外包，独立 Neocloud 会承受闲置与交付两端风险。只接 Overflow 又不给保底，很难支撑新建重资产。
+
+**Inference／Token。** 区分三层价格：每百万 Token 刊例价、套餐或合同中的实际结算价、每个验收任务的全成本。以方舟 120 元／40,000 AFP 的档位作情景示例，若只用掉一半额度，每千个已消耗 AFP 的月费分摊是 6 元，而不是用满时的 3 元；这不是 Token 价格，也不含超额费。相同模型下仍要计输入/输出、缓存、推理强度、并发、工具费用及失败重试。通用 Token 可能受挤压，但有时延、可用性、数据驻留和版本稳定要求的服务可单独定价；单位价格便宜不代表独立平台毛利或客户总成本更好。
+
+**大模型公司与 Token Hub。** 有办公、研发或行业入口的模型方更容易保留客户关系；无入口的厂商可通过多 Cloud 上架换规模，但面临 Flash/旗舰替换、迁移规则及批发折扣。Token Hub 的防御应由模型数量转向版本兼容、预算与用量审计、故障切换以及专属吞吐。反面情景是企业坚持多模型、多云隔离并自有路由：届时中立 Hub 的路由优势更有价值，而入口厂商的锁定效果更弱。
+
+### 五、对 SenseCore 商汤大装置的具体传导
+
+1. **卖生产保底，按场景分池。** 对独立模型公司、Token Hub 和企业 Agent 供应商报价「预留基荷＋弹性峰值」，按模型版本、并发、P95 首 Token 时延和故障恢复写清验收条件。对大厂优先争取国产适配、特定地域和灾备，而非假定能够拿到主供应商席位。
+2. **用同任务实测决定是否转卡。** 选一个有深度上下文的研发流程和一个高频行业问答，在同版本、同质量门槛、同负载分布下比较现有池与国产池。用「GPU 折旧/租赁、电力、网络、存储、运维与第三方费用 ÷ 达标任务数」作为采购比较口径，附上有效 Token/GPU 小时、失败率和峰值 95 分位时延。赤兔、八卦炉或其他软件合作应以客户可复现结果和运维成本验收，而不是芯片已适配即算交付。
+3. **保留客户可迁移性和供给纪律。** 对接多入口时保留独立用量账单、稳定模型 ID、灰度与回滚机制，把模型迁移作为可收费生产服务。增配前以 Take-or-pay、预付款或客户自有设备运营覆盖下行；[12 月 9 日昆明国产智算集群签约](https://sensetime.com/cn/news/sensecore-kunming-computing-cluster-20261209-1036)看实际通电、调度、验收和付费负载，不能把签约规划写成已运营容量。
+
+### 六、未来观察指标及风险
+
+| 要验证的判断 | 观察指标／风险 |
+|---|---|
+| 统一入口能形成复购 | 飞书、豆包工作、TRAE 与方舟的共同签约及跨产品利用率；观察付费用量、超额率、续约和第三方模型份额，区分飞书额度与 AFP。 |
+| 国内 Cloud 能把试用变成生产 | 百炼交互订阅转生产 API 的比率；腾讯限时折扣结束后的实际价格与保障资源签单；百度搭子到 Comate、千帆的转化；华为境外计划的实交付。 |
+| Agent 能降低实质成本 | 固定任务集比较通过验证的单任务成本、P95 完成时间、返工与人工审批；警惕长上下文、失败重试、模型自动迁移放大预算。 |
+| Neocloud 与 SenseCore 能兑现产能 | 已通电、已验收、已签约、已计费四层分别跟踪；盯预留利用率、回款和承诺覆盖。GPU 换代、电力延迟及单客户集中会放大风险。 |
+| 清程极智跨过软件商业化门槛 | 跟踪赤兔/八卦炉版本、国产芯片与主流模型兼容、同 SLO 下 Token 产出和调度效率、开源贡献、融资与联合交付、标杆客户复购、可核验订单及标准化交付比例。只有确认 Cloud 收入、可售算力规模或长期容量合同之一，再重评 GPU Cloud 归类。 |
+
+---
+
 ## 2026-12-18｜豆包统一办公与Coding订阅，Nebius改卖实时Capacity：AI Infra进入入口＋市场化调度阶段
 
 > **观察区间：** 2026年12月12日—12月18日  
